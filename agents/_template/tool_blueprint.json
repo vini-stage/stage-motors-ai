@@ -1,0 +1,20 @@
+{
+  "agent": "stage_agent_{{dominio}}_{{funcao}}",
+  "version": "1.0.0",
+  "description": "{{DESCRIÇÃO_CURTA_DO_AGENTE}}",
+  "domain": "{{vendas | oficina | financeiro}}",
+  "trigger": "{{webhook | schedule | event}}",
+  "trigger_details": "{{DESCRIÇÃO_DO_GATILHO}}",
+  "inputs": [
+    {
+      "field": "{{CAMPO}}",
+      "type": "{{string | number | object}}",
+      "required": true,
+      "description": "{{DESCRIÇÃO}}"
+    }
+  ],
+  "steps": [],
+  "error_handler": "log_to_supabase",
+  "supabase_table": "agent_executions",
+  "notes": ""
+}
