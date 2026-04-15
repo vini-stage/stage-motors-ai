@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{TITULO_DOCUMENTO}} — Stage Motors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* =============================================
+       RESET E BASE
+    ============================================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #000000;
+      background: #FFFFFF;
+    }
+
+    /* =============================================
+       LAYOUT DE PÁGINA (A4)
+    ============================================= */
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      display: block;
+    }
+
+    /* =============================================
+       CABEÇALHO
+    ============================================= */
+    .header {
+      background: #000000;
+      padding: 20px 32px 16px 32px;
+    }
+
+    .header-inner {
+      display: table;
+      width: 100%;
+    }
+
+    .header-logo {
+      display: table-cell;
+      vertical-align: middle;
+      width: 160px;
+    }
+
+    .header-logo img {
+      width: 140px;
+      height: auto;
+    }
+
+    /* fallback se logo não carregar */
+    .header-logo-text {
+      font-family: 'Rajdhani', Arial, sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #FFFFFF;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .header-meta {
+      display: table-cell;
+      vertical-align: middle;
+      text-align: right;
+    }
+
+    .header-meta .doc-title {
+      font-family: 'Rajdhani', Arial, sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: #FFFFFF;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .header-meta .doc-subtitle {
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 11px;
+      color: #8A8A8A;
+      margin-top: 2px;
+    }
+
+    /* Linha dourada separadora */
+    .header-divider {
+      height: 2px;
+      background: #C9A84C;
+    }
+
+    /* =============================================
+       CORPO
+    ============================================= */
+    .content {
+      padding: 32px 32px 24px 32px;
+    }
+
+    /* Seções */
+    .section {
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-family: 'Rajdhani', Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #000000;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #2A2A2A;
+      margin-bottom: 12px;
+    }
+
+    /* Tabelas */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    th {
+      background: #141414;
+      color: #FFFFFF;
+      font-family: 'Rajdhani', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #E8E8E8;
+      color: #000000;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Preços — destaque em dourado */
+    .preco {
+      font-family: 'Rajdhani', Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #C9A84C;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Destaque inline */
+    .destaque {
+      color: #C9A84C;
+      font-weight: 500;
+    }
+
+    /* Caixa de informação */
+    .info-box {
+      background: #141414;
+      border-left: 3px solid #C9A84C;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .info-box p {
+      color: #FFFFFF;
+      font-size: 12px;
+    }
+
+    /* =============================================
+       RODAPÉ
+    ============================================= */
+    .footer-divider {
+      height: 1px;
+      background: #C9A84C;
+      margin: 0 32px;
+    }
+
+    .footer {
+      padding: 14px 32px;
+      background: #000000;
+    }
+
+    .footer-inner {
+      display: table;
+      width: 100%;
+    }
+
+    .footer-address {
+      display: table-cell;
+      vertical-align: middle;
+    }
+
+    .footer-address p {
+      font-size: 10px;
+      color: #8A8A8A;
+      line-height: 1.6;
+    }
+
+    .footer-contact {
+      display: table-cell;
+      vertical-align: middle;
+      text-align: right;
+    }
+
+    .footer-contact p {
+      font-size: 10px;
+      color: #8A8A8A;
+      line-height: 1.6;
+    }
+
+    .footer-contact .whatsapp {
+      color: #C9A84C;
+      font-weight: 500;
+    }
+
+    /* =============================================
+       UTILITÁRIOS
+    ============================================= */
+    .text-center { text-align: center; }
+    .text-right  { text-align: right; }
+    .mt-8        { margin-top: 8px; }
+    .mt-16       { margin-top: 16px; }
+    .mb-8        { margin-bottom: 8px; }
+    .small       { font-size: 11px; color: #8A8A8A; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- CABEÇALHO -->
+  <div class="header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <!-- Trocar pelo caminho correto do PNG quando disponível -->
+        <!-- <img src="../../shared/assets/logo_white_trim.png" alt="Stage Motors"> -->
+        <span class="header-logo-text">Stage<br>Motors</span>
+      </div>
+      <div class="header-meta">
+        <div class="doc-title">{{TITULO_DOCUMENTO}}</div>
+        <div class="doc-subtitle">{{DATA}} &nbsp;|&nbsp; {{REFERENCIA}}</div>
+      </div>
+    </div>
+  </div>
+  <div class="header-divider"></div>
+
+  <!-- CORPO — substitua o conteúdo abaixo -->
+  <div class="content">
+
+    <div class="section">
+      <div class="section-title">{{TÍTULO_DA_SEÇÃO}}</div>
+      <p>{{CONTEÚDO_DA_SEÇÃO}}</p>
+    </div>
+
+    <!-- Exemplo de tabela -->
+    <div class="section">
+      <div class="section-title">Exemplo de Tabela</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Descrição</th>
+            <th>Valor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Exemplo</td>
+            <td>Descrição do item</td>
+            <td><span class="preco">R$ 0,00</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Exemplo de caixa de informação -->
+    <div class="info-box">
+      <p>{{MENSAGEM_DE_DESTAQUE}}</p>
+    </div>
+
+  </div>
+
+  <!-- RODAPÉ -->
+  <div class="footer-divider"></div>
+  <div class="footer">
+    <div class="footer-inner">
+      <div class="footer-address">
+        <p>Stage Motors Trade</p>
+        <p>Av. Coronel Miguel Dias, 356 — Guararapes</p>
+        <p>Fortaleza/CE</p>
+      </div>
+      <div class="footer-contact">
+        <p class="whatsapp">(85) 99934-2715</p>
+        <p>@stage.motors</p>
+        <p class="small">— padrão Stage. sempre. —</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
