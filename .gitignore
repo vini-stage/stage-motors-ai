@@ -1,0 +1,31 @@
+# Dependências
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Variáveis de ambiente e credenciais
+.env
+.env.*
+*.env
+credentials.json
+service_account.json
+*_key.json
+*.pem
+*.key
+
+# Supabase local
+.supabase/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/settings.json
+.idea/
+
+# Logs locais
+*.log
+logs/
